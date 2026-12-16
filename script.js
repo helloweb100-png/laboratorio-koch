@@ -8,6 +8,8 @@
 
   /* Único lugar donde vive el número de WhatsApp (formato 52 + 10 dígitos) */
   const WHATSAPP_NUMERO = '529625670137';
+  /* WhatsApp propio de la Matriz (+52 962 140 3770); la Sucursal y el resto usan el número de arriba */
+  const WHATSAPP_MATRIZ = '529621403770';
 
   const $ = (s, c) => (c || document).querySelector(s);
   const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
@@ -19,14 +21,14 @@
   let vh = window.innerHeight;
 
   /* ---------- WhatsApp ---------- */
-  function wa(texto) {
+  function wa(texto, numero) {
     if (!WHATSAPP_NUMERO) return '#contacto';
-    return 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(texto);
+    return 'https://wa.me/' + (numero || WHATSAPP_NUMERO) + '?text=' + encodeURIComponent(texto);
   }
   function setupWhatsApp() {
     $$('[data-wa]').forEach(function (a) {
       if (!WHATSAPP_NUMERO) { a.hidden = true; return; }
-      a.href = wa(a.getAttribute('data-wa'));
+      a.href = wa(a.getAttribute('data-wa'), a.hasAttribute('data-wa-matriz') ? WHATSAPP_MATRIZ : '');
       a.target = '_blank';
       a.rel = 'noopener';
     });
@@ -568,7 +570,7 @@
       let msg = 'Hola, soy ' + nombre.value.trim() + '. Me interesa: ' + estudio.value + '.';
       if (lugarEl) msg += ' Prefiero: ' + lugarEl.value + '.';
       if (com.value.trim()) msg += ' ' + com.value.trim();
-      window.open(wa(msg), '_blank', 'noopener');
+      window.open(wa(msg, lugarEl && lugarEl.value === 'En la Matriz' ? WHATSAPP_MATRIZ : ''), '_blank', 'noopener');
     });
   })();
 

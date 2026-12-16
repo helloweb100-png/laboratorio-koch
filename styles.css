@@ -414,6 +414,22 @@ body.loaded .lens-col{animation-name:lensB;animation-delay:.35s}
 .res-txt .lead{margin-top:1.2rem}
 .feats{display:grid;gap:.8rem;margin-block:1.8rem 2rem}
 
+/* ---------- S7b PMECAL (evaluación externa de calidad) ---------- */
+.pm{background:#fff;padding-block:clamp(3.5rem,8vw,6rem)}
+.pm-card{display:grid;gap:2rem;background:var(--bg);border:1px solid var(--line);border-radius:28px;padding:clamp(1.5rem,4vw,3rem)}
+.pm-logo{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:18px;padding:.9rem 1.2rem;margin-bottom:1.6rem;line-height:0}
+.pm-logo img{display:block;width:min(285px,100%);height:auto}
+.pm-txt h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12}
+.pm-txt .lead{margin-top:1rem}
+.pm-list{list-style:none;margin:0;padding:.3rem 0 0;border-top:1px solid var(--line);display:grid;align-content:center}
+.pm-list li{display:flex;align-items:center;gap:1.1rem;padding:1.1rem 0;font-family:var(--f-d);font-weight:600;color:var(--ink)}
+.pm-list li+li{border-top:1px solid var(--line)}
+.pm-n{flex:none;min-width:2.6ch;font-family:var(--f-m);font-size:clamp(1.3rem,3vw,1.7rem);color:var(--blue)}
+@media (min-width:1024px){
+  .pm-card{grid-template-columns:1.15fr .85fr;gap:3.5rem;align-items:center}
+  .pm-list{border-top:0;padding:0 0 0 3rem;border-left:1px solid var(--line)}
+}
+
 /* ---------- S8 Horarios ---------- */
 .hor{background:var(--navy);color:#fff;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px}
 .hor-grid{display:grid;gap:3rem;align-items:center}
